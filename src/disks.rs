@@ -100,10 +100,14 @@ impl From<sysinfo::DiskKind> for DiskKind {
 /// Lists every mounted disk/volume currently visible to the OS.
 ///
 /// Returns disks in whatever order `sysinfo` reports them; callers that
-/// need a stable order (e.g. for display) should sort explicitly.
+/// need a stable order (e.g. for display) should sort explicitly. If the OS
+/// can't be asked for its disks at all, the list is empty (the disk list
+/// then says no disks were found; scanning a path still works).
 pub fn list() -> Vec<DiskInfo> {
-    let disks: Vec<DiskInfo> = Disks::new_with_refreshed_list()
-        .list()
+    let Ok(disks) = Disks::new_with_refreshed_list() else {
+        return Vec::new();
+    };
+    let disks: Vec<DiskInfo> = disks
         .iter()
         .map(|disk| {
             let available_space = disk.available_space();
