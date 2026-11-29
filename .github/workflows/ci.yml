@@ -32,8 +32,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Keep in sync with `rust-version` in Cargo.toml.
-      - uses: dtolnay/rust-toolchain@1.120
+      # The version is an input, not part of the action reference: Dependabot
+      # treats `dtolnay/rust-toolchain@1.95` as an outdated action version and
+      # "upgrades" it (once to a nonexistent Rust 1.120), but it leaves branch
+      # references like `@master` alone. Keep in sync with `rust-version` in
+      # Cargo.toml.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95"
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --locked --all-targets
 

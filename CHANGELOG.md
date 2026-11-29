@@ -16,6 +16,7 @@ project adheres to [Semantic Versioning](https://semver.org/).
 - Updated the `trash` dependency to 5.4, which replaces the unmaintained
   `chrono` crate (RUSTSEC-2026-0543) with `jiff`. Moving to the Trash
   works as before.
+- Updated the `sysinfo` dependency to 0.40 (disk listing works as before).
 
 ## [0.2.0] - 2026-10-24
 
